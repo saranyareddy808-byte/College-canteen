@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>College Canteen Order Form</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7fb;margin:0}
+.container{max-width:500px;margin:40px auto;background:#fff;padding:24px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+h2{text-align:center;color:#2c3e50}
+input,select,textarea,button{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+button{background:#007bff;color:#fff;border:none;cursor:pointer}
+button:hover{background:#0056b3}
+.error{color:red;font-size:.9em}
+</style></head>
+<body><div class="container">
+<h2>College Canteen Order</h2>
+<form id="orderForm">
+<input id="name" placeholder="Full Name" required>
+<input id="phone" placeholder="Phone Number" maxlength="10" required>
+<input id="email" type="email" placeholder="Email" required>
+<textarea id="address" placeholder="Address" required></textarea>
+<select id="item" required><option value="">Select Item</option><option>Veg Burger</option><option>Sandwich</option><option>Tea</option><option>Coffee</option></select>
+<input id="qty" type="number" min="1" value="1" required>
+<div class="error" id="err"></div>
+<button type="submit">Place Order</button>
+</form></div>
+<script>
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+let n=name.value.trim(),p=phone.value.trim(),em=email.value.trim();
+let err=document.getElementById("err");
+err.textContent="";
+if(!/^[A-Za-z ]{3,}$/.test(n)){err.textContent="Enter a valid name.";return;}
+if(!/^[6-9]\d{9}$/.test(p)){err.textContent="Enter a valid 10-digit phone.";return;}
+if(!/^\S+@\S+\.\S+$/.test(em)){err.textContent="Enter a valid email.";return;}
+alert("Validation successful! Replace alert with fetch() to your Google Apps Script.");
+this.reset();
+});
+</script></body></html>
